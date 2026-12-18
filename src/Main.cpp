@@ -1,4 +1,5 @@
 #include "Configs.hpp"
+#include <math.h>
 
 const glm::ivec2 WindowSize{400, 400};
 static bool ShowTruthTables = false;
@@ -69,18 +70,23 @@ void HandleGraphics() {
         0, 2, 3
     };
     
-    auto Square = std::make_unique<Entity>(ShaderObject, SquareVertices, SquareIndices);
-    Square->AnchorPoint = glm::vec2(0.5f, 0.5f);
-    Square->PositionScale = glm::vec2(0.5f, 0.5f);
-    Square->Position = glm::vec3(0.0f, 0.0f, 0.0f);
-    Square->Generate();
-    Square->SetDefaultUniforms();
-    Square->GetSize(glm::vec2(Window.GetSize()));
+    int Square = CreateEntity(ShaderObject, SquareVertices, SquareIndices);
+    AnchorPoints[Square] = glm::vec2(0.5f, 0.5f);
+    PositionScales[Square] = glm::vec2(0.5f, 0.5f);
+    Positions[Square] = glm::vec3(0.0f, 0.0f, 0.0f);
+    Generate(Square);
+    SetDefaultUniforms(Square);
+    GetEntitySize(glm::vec2(Window.GetSize()), Square);
     
-    int SquareId = Engine.AddEntity(std::move(Square));
+    int SquareId = Engine.AddEntity(Square);
     
     // --{ Render Loop }--
-    Window.StartRenderLoop();
+    auto UpdateLoop = [Square](double DeltaTime){
+        Rotation(glfwGetTime(), Square);
+        Scales[Square] = abs(sin(glfwGetTime()));
+    };
+    
+    Window.StartRenderLoop(UpdateLoop);
     
     // --{ Clean Up }--
     Engine.RemoveEntity(SquareId);

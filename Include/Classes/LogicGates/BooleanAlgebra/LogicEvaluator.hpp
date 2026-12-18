@@ -6,14 +6,13 @@
 #include <stdexcept>
 #include <chrono>
 #include <iomanip>
-#include <utility>
 #include <iostream>
 #include "Classes/LRUCache.hpp"
 #include "Classes/LogicGates/AST/BooleanAlgebraAST.hpp"
 #include "Classes/LogicGates/AST/BooleanAlgebraASTTools.hpp"
 
 // --{ Using(s) }--
-using std::string, std::vector, std::pair;
+using std::string, std::vector;
 using namespace BooleanAlgebraASTTools;
 
 // --{ Cache(s) }--
@@ -50,7 +49,7 @@ struct Operation {
 
 struct CompiledExpression {
     vector<Operation> Operations;
-    vector<pair<size_t, size_t>> VariablePushes;
+    vector<std::pair<size_t, size_t>> VariablePushes;
 };
 
 class LogicEvaluator {

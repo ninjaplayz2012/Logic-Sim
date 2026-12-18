@@ -1,6 +1,0 @@
-(((((A∧B)∨(C∧D))⊕((E∨F)∧(G∨H)))∧(((A↑C)∨(B↓D))⊙((E∧G)∨(F∧H))))∨((((A⊕C)∧(B⊙D))↑((E↓F)∨(G↑H)))∧(((A∨E)⊙(B∧F))↓((C∧G)⊕(D∨H))))) → (((((A∧B)∨(C∧D))⊕((E∨F)∧(G∨H)))∧(((E∧G)∨(F∧H))⊕((A∧C)∧(B∨D))))∨((((A⊕C)∧(B⊙D))∧((E∨F)↑(G∧H)))↓(((A∨E)⊙(B∧F))∨((C∧G)⊕(D∨H)))))
-
-
-Equations: 1
-Total time: 170.345 ms (0.170 s)
-Average per equation: 170.345 ms

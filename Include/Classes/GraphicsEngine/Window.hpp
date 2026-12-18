@@ -98,9 +98,7 @@ class OpenGLWindow {
         
         void ChangeSize(glm::ivec2 Size) {
             SetSize(Size);
-            
-            for (auto &Entity : GraphicsEngineReference->Entities)
-                Entity->GetSize(Size);
+            for (auto &Entity : GraphicsEngineReference->Entities) GetEntitySize(Size, Entity);
         }
         
         void StartRenderLoop(std::function<void(double)> Callback = nullptr) {

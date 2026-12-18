@@ -11,30 +11,31 @@ using std::vector, std::stack, std::unique_ptr;
 
 class GraphicsEngine {
     public:
-        vector<unique_ptr<BaseEntity>> Entities{};
+        vector<int> Entities{};
         stack<int> FreeIds{};
         
-        int AddEntity(unique_ptr<BaseEntity> Entity) {
-            const int Id = !FreeIds.empty() ? FreeIds.top() : Entities.size();
+        int AddEntity(int Entity) {
+            const int Id = FreeIds.empty() ? Entities.size() : FreeIds.top();
             
-            if (!FreeIds.empty()) {
-                FreeIds.pop();
-                Entities[Id] = std::move(Entity);
+            if (FreeIds.empty()) {
+                Entities.push_back(Entity);
             } else {
-                Entities.push_back(std::move(Entity));
+                FreeIds.pop();
+                Entities[Id] = Entity;
             }
             
             return Id;
         }
         
         void RemoveEntity(int Id) {
-            Entities[Id].reset();
+            DeleteEntity(Entities[Id]);
+            Entities.erase(Entities.begin() + Id);
             FreeIds.push(Id);
         }
         
         void Render(GLuint DrawType) {
             for (auto &Entity : Entities) {
-                if (Entity) Entity->Render(DrawType);
+                RenderEntity(DrawType, Entity);
             }
         }
         

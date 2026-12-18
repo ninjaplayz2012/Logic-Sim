@@ -39,7 +39,6 @@ class BaseGate : public LogicGate {
         static constexpr int InputCount = InputCountTemplate;
         array<LogicGate*, InputCount> Inputs{};
 };
-
 class Input : public BaseGate<0> {
     public:
         Input(string Name) : BaseGate("INPUT"), Name(Name) {}
@@ -55,7 +54,6 @@ class Input : public BaseGate<0> {
             return Name.empty() ? (CurrentState ? "1" : "0") : Name;
         }
 };
-
 class Output : public BaseGate<1> {
     public:
         Output(string Name, LogicGate* InputGate) : BaseGate("OUTPUT", {InputGate}), Name(Name) {}
@@ -76,7 +74,6 @@ class Output : public BaseGate<1> {
         void OutputData() { std::cout << CurrentState; }
         string ToStr() { return CurrentState ? "1" : "0"; }
 };
-
 class Data : public BaseGate<0> {
     public:
         Data() : BaseGate("Data") {}
@@ -89,7 +86,6 @@ class Data : public BaseGate<0> {
             return CurrentState ? "1" : "0";
         }
 };
-
 class ANDGate : public BaseGate<2> {
     public:
         ANDGate(array<LogicGate*, 2> Inputs) : BaseGate("AND", Inputs) {}
@@ -107,7 +103,6 @@ class ANDGate : public BaseGate<2> {
             return Result;
         }
 };
-
 class ORGate : public BaseGate<2> {
     public:
         ORGate(array<LogicGate*, 2> Inputs) : BaseGate("OR", Inputs) {}
@@ -125,7 +120,6 @@ class ORGate : public BaseGate<2> {
             return Result;
         }
 };
-
 class NOTGate : public BaseGate<1> {
     public:
         NOTGate(LogicGate* InputGate) : BaseGate("NOT", {InputGate}) {}
@@ -143,7 +137,6 @@ class NOTGate : public BaseGate<1> {
             return Result;
         }
 };
-
 class NORGate : public BaseGate<2> {
     public:
         NORGate(array<LogicGate*, 2> Inputs) : BaseGate("NOR", Inputs) {}
@@ -161,7 +154,6 @@ class NORGate : public BaseGate<2> {
             return Result;
         }
 };
-
 class XORGate : public BaseGate<2> {
     public:
         XORGate(array<LogicGate*, 2> Inputs) : BaseGate("XOR", Inputs) {}
@@ -179,7 +171,6 @@ class XORGate : public BaseGate<2> {
             return Result;
         }
 };
-
 class XNORGate : public BaseGate<2> {
     public:
         XNORGate(array<LogicGate*, 2> Inputs) : BaseGate("XNOR", Inputs) {}
@@ -197,7 +188,6 @@ class XNORGate : public BaseGate<2> {
             return Result;
         }
 };
-
 class NANDGate : public BaseGate<2> {
     public:
         NANDGate(array<LogicGate*, 2> Inputs) : BaseGate("NAND", Inputs) {}

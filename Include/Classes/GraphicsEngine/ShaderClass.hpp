@@ -111,7 +111,7 @@ class Shader {
             S.FragmentShaderSource = FragmentSrc;
             return S;
         }
-    
+        
         private:
             Shader() = default;
             string VertexShaderSource;

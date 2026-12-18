@@ -9,7 +9,7 @@
             "type": "lldb",
             "request": "launch",
             "program": "${workspaceRoot}/build/LogicSim.exe",
-            "args": ["-l", "(((¬F)∨(¬((((¬A)∨(A∨C))∨((¬B)∧(¬C)))∧A)))∧((¬C)∨(E∨F)))"],
+            "args": ["-g"],
             "cwd": "${workspaceRoot}"
         }
     ]
